@@ -72,10 +72,12 @@ chrome eats more viewport height than developers expect.
     older than 7 days. Never hard-remove someone else's fresh badge by hand
     — the timer does it.
 
-11. **Everything new ships as beta until it is released.** Any new card,
-    game, or visible feature lands with `data-beta` and keeps it until
-    you deliberately release it by deleting the attribute. Test it first
-    via `?beta=1` and localhost (`npx serve .` — never `file://`).
+11. **Everything new ships as beta until it is released.** Three levels:
+    - DOM: add `data-beta` to any card/element (stripped for visitors).
+    - Any JS line(s): wrap in `betaRun(() => { … })` — runs only in beta.
+    - CSS: scope under `body.beta-on`.
+    Test via `?beta=1` and localhost (`npx serve .` — never `file://`).
+    Graduate by deleting the attribute / unwrapping the code.
     Never break the beta locks in `beta.js` (stripped DOM, wrapped
     `showGame`, honest counter). The mechanism itself (`beta.js`, the
     banner, the footer toggle) is infrastructure — it is never gated.

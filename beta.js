@@ -33,6 +33,17 @@
     }
   } catch (e) {}
 
+  // Line-level beta: wrap ANY line(s) of JS to run only in beta mode.
+  //   betaRun(() => { experimentalThing(); });
+  //   betaRun(() => { card.dataset.beta = ""; }); // + data-beta for DOM
+  // Visible under ?beta=1 (or stored beta choice), stripped-by-skip for
+  // everyone else. beta.js always ships, so betaRun always exists.
+  window.betaRun = function (fn) {
+    if (on && typeof fn === "function") fn();
+  };
+  // CSS-level beta: scope rules under body.beta-on (added below when on).
+  //   body.beta-on .my-experiment { ... }
+
   function betaGameIds() {
     var ids = [];
     try {
