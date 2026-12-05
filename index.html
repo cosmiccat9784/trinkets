@@ -33,7 +33,8 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Trinkets Arcade</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span class="material-symbols-outlined" aria-hidden="true">menu</span><span>Menu</span></button>
+      <nav class="site-nav drawer" id="siteNav" aria-label="Primary navigation">
         <a href="#games" data-nav-filter="all">Games</a>
         <a href="#games" data-nav-filter="puzzle">Puzzles</a>
         <a href="#games" id="navFacts">Facts</a>
@@ -909,5 +910,42 @@
     <script src="tile-engine.js?v=29"></script>
     <script src="penguin-tycoon.js?v=29"></script>
     <script src="leaderboards.js?v=10"></script>
+    <script>
+    (function () {
+      var btn = document.getElementById("navToggle");
+      var nav = document.getElementById("siteNav");
+      if (!btn || !nav) return;
+      var scrim = null;
+      function open() {
+        nav.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        btn.setAttribute("aria-label", "Close menu");
+        if (!scrim) {
+          scrim = document.createElement("button");
+          scrim.className = "nav-scrim";
+          scrim.type = "button";
+          scrim.setAttribute("aria-label", "Close menu");
+          scrim.addEventListener("click", close);
+        }
+        document.body.appendChild(scrim);
+      }
+      function close() {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
+        if (scrim && scrim.parentNode) scrim.parentNode.removeChild(scrim);
+      }
+      btn.addEventListener("click", function () {
+        if (nav.classList.contains("open")) close();
+        else open();
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target && e.target.closest("a")) close();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") close();
+      });
+    })();
+    </script>
   </body>
 </html>
