@@ -124,6 +124,7 @@ function startZigzag() {
   let trail = [];
   let genX = 0;
   let stageIdx = 0;
+  let stageOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8]; // shuffled per run in resetRun
   let playerSegIdx = -1;
   let shake = 0;
   let flash = 0;
@@ -453,7 +454,7 @@ function startZigzag() {
       if (stageIdx === 0) {
         pushSeg({ c: MID, h: 115, len: 820, label: "STRAIGHT", hint: "Hold to rise · release to dive. Cruise it.", coins: 2 });
       } else if (stageIdx <= 9) {
-        scriptedStage(stageIdx - 1);
+        scriptedStage(stageOrder[stageIdx - 1]);
       } else {
         endlessStage(distM());
       }
@@ -566,6 +567,13 @@ function startZigzag() {
     trail2 = [];
     genX = 0;
     stageIdx = 0;
+    // Shuffle the scripted levels every run (opener STRAIGHT stays first).
+    for (let i = stageOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = stageOrder[i];
+      stageOrder[i] = stageOrder[j];
+      stageOrder[j] = tmp;
+    }
     playerSegIdx = -1;
     shake = 0;
     flash = 0;

@@ -398,10 +398,7 @@ function startGravityBall() {
     const st = stageFor(dAhead);
     const opts = [];
     if (patCount < 1) return { fn: () => pCruise(560), st };
-    if (patCount === 1) return { fn: () => pGap("floor", 130), st };
-    if (patCount === 2) return { fn: () => pCruise(300), st };
-    if (patCount === 3) return { fn: () => pSpikes("floor", 220, false), st };
-    if (patCount === 4) return { fn: () => pGap("ceil", 140), st };
+    // After the safe launch pad every run draws random patterns.
     if (st === 0) {
       opts.push(() => pCruise(320 + Math.random() * 120), () => pGap(Math.random() < 0.5 ? "floor" : "ceil", gapLen(st)), () => pSpikes(Math.random() < 0.5 ? "floor" : "ceil", 200, false));
     } else if (st === 1) {
@@ -460,6 +457,22 @@ function startGravityBall() {
       p1Alive: alive1,
       p2Alive: twoP ? alive2 : undefined
     });
+  }
+
+  let hudT = 0;
+  function syncHudThrottled() {
+    // Cheap per-frame HUD: full syncHud (incl. snapshot) only every 6th frame.
+    hudT += 1;
+    if (hudT % 6 === 0) { syncHud(); return; }
+    const d = distM();
+    if (twoP) {
+      distEl.textContent = `P1: ${d} m`;
+      p2El.textContent = `P2: ${d} m`;
+      scoreEl.textContent = `P1: ${Math.floor(score)}`;
+    } else {
+      distEl.textContent = `${d} m`;
+      scoreEl.textContent = `Score: ${Math.floor(score)}`;
+    }
   }
 
   function resetRun(toReady) {
