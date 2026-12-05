@@ -151,61 +151,10 @@ nav.site-nav a:focus-visible {
   color: var(--coral);
 }
 
-/* ── Side-drawer nav (all widths: no more off-page overflow) ── */
+/* ── Mobile side-drawer nav lives in the ≤680px media query below.
+   Desktop keeps the plain inline row (toggle hidden). ── */
 .nav-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 3px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 4px 4px 0 var(--line);
-  color: var(--ink);
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.nav-toggle .material-symbols-outlined {
-  font-size: 22px;
-}
-
-nav.site-nav.drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 60;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 4px;
-  width: min(300px, 84vw);
-  padding: 20px 16px;
-  background: var(--paper);
-  border-left: 3px solid var(--line);
-  box-shadow: -12px 0 32px rgba(25, 33, 43, 0.2);
-  overflow-y: auto;
-  transform: translateX(105%);
-  transition: transform 220ms ease;
-}
-
-nav.site-nav.drawer.open {
-  transform: translateX(0);
-}
-
-nav.site-nav.drawer a {
-  padding: 12px 14px;
-  border-radius: 8px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-nav.site-nav.drawer a:hover,
-nav.site-nav.drawer a:focus-visible {
-  background: #fff;
+  display: none;
 }
 
 .nav-scrim {
@@ -5474,6 +5423,72 @@ footer p {
   .topbar {
     position: static;
     padding: 12px 18px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    /* backdrop-filter traps fixed descendants (drawer) to the header box —
+       drop it on mobile so the drawer spans the viewport. */
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* ── Mobile side-drawer nav (toggle only exists on small screens) ── */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 3px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 4px 4px 0 var(--line);
+    color: var(--ink);
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .nav-toggle .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  nav.site-nav.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    width: min(300px, 84vw);
+    padding: 20px 16px;
+    background: var(--paper);
+    border-left: 3px solid var(--line);
+    box-shadow: -12px 0 32px rgba(25, 33, 43, 0.2);
+    overflow-y: auto;
+    transform: translateX(105%);
+    transition: transform 220ms ease;
+  }
+
+  nav.site-nav.drawer.open {
+    transform: translateX(0);
+  }
+
+  nav.site-nav.drawer a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  nav.site-nav.drawer a:hover,
+  nav.site-nav.drawer a:focus-visible {
+    background: #fff;
   }
 
   h1 {
