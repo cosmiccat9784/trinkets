@@ -35,9 +35,9 @@ function startFlappy() {
   const FLOOR = H - GROUND_H;
   const BX = 170;
   const BR = 14;
-  const GRAVITY = 2000;
-  const FLAP_V = -620;
-  const MAX_FALL = 980;
+  const GRAVITY = 1500;
+  const FLAP_V = -550;
+  const MAX_FALL = 720;
   const PIPE_W = 76;
 
   const scoreEl = document.querySelector("#flScore");
