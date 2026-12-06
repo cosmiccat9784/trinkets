@@ -39,7 +39,7 @@
       <section class="credits-wrap" aria-labelledby="credits-title">
         <p class="eyebrow">Cue the music</p>
         <h1 id="credits-title">Credits</h1>
-        <p class="credits-hint">Sit back — hover or tap to pause the roll.</p>
+        <p class="credits-hint">Sit back — hover or tap to pause, or skip to the end.</p>
         <div class="credits-screen" id="creditsScreen" aria-label="Scrolling credits" role="button" tabindex="0" title="Pause or resume the credits">
           <div class="credits-roll">
             <div class="credits-block credits-title-block">
@@ -80,48 +80,12 @@
               <p class="credits-game">🎬 The end…?</p>
               <p class="credits-note">Back to the arcade — the tea is getting cold.</p>
             </div>
-            <div class="credits-block credits-title-block" aria-hidden="true">
-              <p class="credits-eyebrow">Neo Games Present</p>
-              <p class="credits-game">🕹️ Trinkets Arcade</p>
-              <p class="credits-tagline">Play a tiny thing before your tea gets cold.</p>
-            </div>
-            <div class="credits-block" aria-hidden="true">
-              <p class="credits-role">Created by</p>
-              <p class="credits-name credits-star">CosmicCat9784</p>
-              <p class="credits-note">Design · code · questionable penguin physics</p>
-            </div>
-            <div class="credits-block" aria-hidden="true">
-              <p class="credits-role">Friends &amp; contributors</p>
-              <p class="credits-name">You?</p>
-              <p class="credits-note">This seat is saved — first contributors roll here.</p>
-            </div>
-            <div class="credits-block" aria-hidden="true">
-              <p class="credits-role">Beta testers</p>
-              <p class="credits-name">Everyone on ?beta=1</p>
-              <p class="credits-note">You break it, you earn it.</p>
-            </div>
-            <div class="credits-block" aria-hidden="true">
-              <p class="credits-role">Technology &amp; attributions</p>
-              <p class="credits-item">Google Fonts · Material Symbols icons</p>
-              <p class="credits-item">GitHub Pages · hosting</p>
-              <p class="credits-item">GitHub API · release notes</p>
-              <p class="credits-item">Google Apps Script + Google Sheets · feedback, scores &amp; announcements</p>
-              <p class="credits-item">Vanilla HTML, CSS &amp; JavaScript · no engines were harmed</p>
-              <p class="credits-item">System emoji · most of the art department</p>
-            </div>
-            <div class="credits-block" aria-hidden="true">
-              <p class="credits-role">Special thanks</p>
-              <p class="credits-item">Every run logged · every high score chased</p>
-              <p class="credits-item">The players · that's you</p>
-            </div>
-            <div class="credits-block credits-title-block" aria-hidden="true">
-              <p class="credits-game">🎬 The end…?</p>
-              <p class="credits-note">Back to the arcade — the tea is getting cold.</p>
-            </div>
           </div>
-        </div>
-        <div class="game-actions">
-          <a class="primary-button" href="./#games">Back to the arcade</a>
+          <button class="credits-skip" id="creditsSkip" type="button">Skip ⏩</button>
+          <div class="credits-finale" id="creditsFinale" aria-hidden="true">
+            <p>Thanks for watching 🎬</p>
+            <a class="primary-button" href="./#games">Back to the arcade</a>
+          </div>
         </div>
       </section>
     </main>
@@ -137,7 +101,22 @@
     (function () {
       var scr = document.getElementById("creditsScreen");
       if (!scr) return;
+      var roll = scr.querySelector(".credits-roll");
+      var fin = document.getElementById("creditsFinale");
+      var skip = document.getElementById("creditsSkip");
+      function finish() {
+        scr.classList.add("finished");
+        if (fin) fin.setAttribute("aria-hidden", "false");
+      }
+      if (roll) roll.addEventListener("animationend", function (e) {
+        if (e.target === roll && e.animationName === "credits-run") finish();
+      });
+      if (skip) skip.addEventListener("click", function (e) {
+        e.stopPropagation();
+        finish();
+      });
       function toggle(e) {
+        if (scr.classList.contains("finished")) return;
         if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
         if (e.type === "keydown") e.preventDefault();
         scr.classList.toggle("paused");

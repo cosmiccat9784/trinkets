@@ -7749,13 +7749,62 @@ body.embed .game-layout {
 }
 
 .credits-screen {
-  max-height: 70dvh;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   overflow: hidden;
-  border: 3px solid var(--line);
-  border-radius: 12px;
   background: #1a1440;
-  box-shadow: 8px 8px 0 rgba(25, 33, 43, 0.35);
   cursor: pointer;
+}
+
+.credits-skip {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: var(--gold);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.credits-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(26, 20, 64, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.credits-finale p {
+  color: #fff8ea;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 900;
+}
+
+.credits-screen.finished .credits-finale {
+  opacity: 1;
+  visibility: visible;
+}
+
+.credits-screen.finished .credits-roll {
+  animation-play-state: paused;
+}
+
+.credits-screen.finished .credits-skip {
+  display: none;
 }
 
 .credits-screen.paused .credits-roll {
@@ -7773,27 +7822,24 @@ body.embed .game-layout {
   display: flex;
   flex-direction: column;
   gap: 44px;
+  min-height: 100%;
+  justify-content: flex-start;
   padding: 48px 24px;
-  animation: credits-in 3.5s ease-out forwards, credits-roll 55s linear 3.5s infinite;
+  animation: credits-run 45s linear forwards;
 }
 
-@keyframes credits-in {
-  from { transform: translateY(60dvh); }
-  to { transform: translateY(0); }
-}
-
-@keyframes credits-roll {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
+@keyframes credits-run {
+  from { transform: translateY(100dvh); }
+  to { transform: translateY(-100%); }
 }
 
 /* Opening pop: first two lines pop in as they rise into view. */
 .credits-roll > .credits-title-block:first-child > :nth-child(1) {
-  animation: credits-pop 0.5s ease-out 2.9s backwards;
+  animation: credits-pop 0.5s ease-out 0.5s backwards;
 }
 
 .credits-roll > .credits-title-block:first-child > :nth-child(2) {
-  animation: credits-pop 0.5s ease-out 3.2s backwards;
+  animation: credits-pop 0.5s ease-out 0.8s backwards;
 }
 
 @keyframes credits-pop {
@@ -7854,8 +7900,18 @@ body.embed .game-layout {
     animation: none;
   }
   .credits-screen {
-    overflow: auto;
+    overflow-y: auto;
     cursor: default;
+  }
+  .credits-skip {
+    display: none;
+  }
+  .credits-finale {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    background: transparent;
+    padding: 24px;
   }
 }
 
