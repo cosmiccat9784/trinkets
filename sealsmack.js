@@ -50,11 +50,11 @@ function startSealSmack() {
   }
 
   function gapMs() {
-    return Math.max(420, 900 - hits * 22);
+    return Math.max(550, 1100 - hits * 22);
   }
 
   function visibleMs() {
-    return Math.max(500, 950 - hits * 18);
+    return Math.max(650, 1400 - hits * 20);
   }
 
   function clearCritter() {
