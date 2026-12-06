@@ -65,6 +65,8 @@
     tycoon:      { title: "Penguin Park Tycoon",  mode: "high", unit: "coins" }
   };
 
+  betaRun(function () { GAME_META.sealsmack = { title: "Seal Smack", mode: "high", unit: "pts" }; });
+
   function isLow(game) {
     return GAME_META[game] && GAME_META[game].mode === "low";
   }

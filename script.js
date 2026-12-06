@@ -87,7 +87,8 @@ const gameSlugs = {
   tag: "trinkets_tag",
   ludo: "ludo",
   mayhem: "magnet_mayhem",
-  tycoon: "penguin_tycoon"
+  tycoon: "penguin_tycoon",
+  sealsmack: "seal_smack"
 };
 
 function slugToGame(slug) {
@@ -3547,4 +3548,4 @@ function start2048() {
   };
   buildBg();
   init();
-}
+}

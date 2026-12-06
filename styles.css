@@ -3965,6 +3965,60 @@ select.game-input {
   background: var(--gold);
 }
 
+.smack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 362px);
+  margin: 0 auto;
+  padding: 8px;
+  overflow: visible;
+}
+
+.smack-hole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: #dbedff;
+  box-shadow: 5px 5px 0 var(--line);
+  font-size: 2.2rem;
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.smack-hole:hover {
+  transform: translate(-2px, -2px);
+}
+
+.smack-hole:focus-visible {
+  outline: 4px solid rgba(79, 143, 207, 0.45);
+  outline-offset: 3px;
+}
+
+.smack-hole.up-seal {
+  background: var(--mint);
+}
+
+.smack-hole.up-penguin {
+  background: var(--gold);
+}
+
+.smack-hole.bonked-good {
+  background: var(--mint);
+  transform: scale(0.92);
+}
+
+.smack-hole.bonked-bad {
+  background: var(--coral);
+  transform: scale(0.92);
+}
+
 .choice-list {
   display: grid;
   gap: 10px;
@@ -7284,6 +7338,7 @@ body.embed .game-layout {
 .game-layout .pipe-grid,
 .game-layout .maze-grid,
 .game-layout .bash-grid,
+.game-layout .smack-grid,
 .game-layout .ice-grid,
 .game-layout .orch-grid {
   flex: 0 0 auto !important;

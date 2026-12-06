@@ -37,7 +37,8 @@ const GAME_NAMES = {
   tag: "Trinkets Tag",
   ludo: "Ludo",
   mayhem: "Magnet Mayhem",
-  tycoon: "Penguin Park Tycoon"
+  tycoon: "Penguin Park Tycoon",
+  sealsmack: "Seal Smack"
 };
 
 const fbGame = document.querySelector("#fbGame");
