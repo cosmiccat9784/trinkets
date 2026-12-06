@@ -353,7 +353,7 @@ function startPowderSim() {
     // stays interactive past 20k particles.
     if (selectedElement !== 0 && cachedCount >= MAX_PARTICLES) {
       const el = document.querySelector("#powderCount");
-      if (el) el.textContent = cachedCount + " particles (cap — erase or clear)";
+      if (el) el.textContent = cachedCount + " particles (capped)";
       return;
     }
     const r = brushSize;
@@ -427,7 +427,7 @@ function startPowderSim() {
       cachedCount = count;
     }
     const label = cachedCount >= MAX_PARTICLES
-      ? cachedCount + " particles (cap — erase or clear)"
+      ? cachedCount + " particles (capped)"
       : cachedCount + " particles";
     const el = document.querySelector("#powderCount");
     if (el && el.textContent !== label) el.textContent = label;

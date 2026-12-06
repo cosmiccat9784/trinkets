@@ -4839,6 +4839,14 @@ select.game-input {
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--muted);
+  /* Fixed single line: the count text grows with the particle count, and
+     any wrap would steal height from the flex canvas and rescale the sim. */
+  min-width: 0;
+  max-width: 100%;
+  min-height: 1.2em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .powder-actions {
