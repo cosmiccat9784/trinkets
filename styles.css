@@ -7774,12 +7774,32 @@ body.embed .game-layout {
   flex-direction: column;
   gap: 44px;
   padding: 48px 24px;
-  animation: credits-roll 55s linear infinite;
+  animation: credits-in 3.5s ease-out forwards, credits-roll 55s linear 3.5s infinite;
+}
+
+@keyframes credits-in {
+  from { transform: translateY(60dvh); }
+  to { transform: translateY(0); }
 }
 
 @keyframes credits-roll {
   from { transform: translateY(0); }
   to { transform: translateY(-50%); }
+}
+
+/* Opening pop: first two lines pop in as they rise into view. */
+.credits-roll > .credits-title-block:first-child > :nth-child(1) {
+  animation: credits-pop 0.5s ease-out 2.9s backwards;
+}
+
+.credits-roll > .credits-title-block:first-child > :nth-child(2) {
+  animation: credits-pop 0.5s ease-out 3.2s backwards;
+}
+
+@keyframes credits-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  70% { opacity: 1; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .credits-eyebrow {
@@ -7828,7 +7848,9 @@ body.embed .game-layout {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .credits-roll {
+  .credits-roll,
+  .credits-roll > .credits-title-block:first-child > :nth-child(1),
+  .credits-roll > .credits-title-block:first-child > :nth-child(2) {
     animation: none;
   }
   .credits-screen {
