@@ -7735,6 +7735,108 @@ body.embed .game-layout {
   border-radius: 9px 9px 0 0;
 }
 
+/* ── Credits reel: cinematic auto-scroll, seamless loop ── */
+.credits-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 32px);
+  text-align: center;
+}
+
+.credits-hint {
+  color: var(--muted);
+  margin: 8px 0 18px;
+}
+
+.credits-screen {
+  max-height: 70dvh;
+  overflow: hidden;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  background: #1a1440;
+  box-shadow: 8px 8px 0 rgba(25, 33, 43, 0.35);
+  cursor: pointer;
+}
+
+.credits-screen.paused .credits-roll {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .credits-screen:hover .credits-roll,
+  .credits-screen:focus-within .credits-roll {
+    animation-play-state: paused;
+  }
+}
+
+.credits-roll {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding: 48px 24px;
+  animation: credits-roll 55s linear infinite;
+}
+
+@keyframes credits-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.credits-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.credits-game {
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 900;
+  color: #fff8ea;
+  margin: 10px 0;
+}
+
+.credits-tagline,
+.credits-note {
+  color: #b9b3d9;
+}
+
+.credits-role {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+
+.credits-name {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 900;
+  color: #fff8ea;
+}
+
+.credits-star {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--gold);
+}
+
+.credits-item {
+  color: #fff8ea;
+  margin: 6px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits-roll {
+    animation: none;
+  }
+  .credits-screen {
+    overflow: auto;
+    cursor: default;
+  }
+}
+
 .lb-sub {
   max-width: 560px;
   margin: 10px 0 0;
