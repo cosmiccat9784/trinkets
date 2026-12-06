@@ -7669,14 +7669,13 @@ body.embed .game-layout {
   background: linear-gradient(180deg, #fffdf4 0%, var(--paper) 100%);
 }
 
-/* Beta: full-bleed sticky popup header. The card's top padding leaves a
-   window where scrolled content peeks above the stuck header — dropping
-   the top padding and giving the header its own padding closes it. */
-body.beta-on .lb-popup-card {
+/* Full-bleed sticky popup header. The card's top padding used to leave a
+   window where scrolled content peeked above the stuck header. */
+.lb-popup-card {
   padding-top: 0;
 }
 
-body.beta-on .lb-popup-head {
+.lb-popup-head {
   padding: clamp(18px, 4vw, 32px) clamp(18px, 4vw, 32px) 12px;
   border-radius: 9px 9px 0 0;
 }

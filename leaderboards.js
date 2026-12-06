@@ -586,7 +586,7 @@
     if (!pop) return;
     lbOpener = opener || null;
     pop.hidden = false;
-    betaRun(() => { closeStatsPopup(); }); // beta: one popup at a time
+    closeStatsPopup(); // one popup at a time
     document.body.classList.add("modal-open");
     renderAll();
     var close = document.querySelector("#lbClose");
@@ -619,7 +619,7 @@
     if (!pop) return;
     statsOpener = opener || null;
     pop.hidden = false;
-    betaRun(() => { closeLbPopup(); }); // beta: one popup at a time
+    closeLbPopup(); // one popup at a time
     document.body.classList.add("modal-open");
     renderStats();
     var close = document.querySelector("#statsClose");
